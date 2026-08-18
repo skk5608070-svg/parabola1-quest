@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Parabola Quest: ภารกิจช่วยน้องไม่นิ่งกลับบ้าน</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;500;600;700&display=swap');
+  :root{
+    --bg:#fffaf2;
+    --ink:#3f3a56;
+    --blue:#4f8df7;
+    --sky:#7dd3fc;
+    --green:#6ccf93;
+    --mint:#bdf3df;
+    --red:#ff6b7a;
+    --pink:#ff87b7;
+    --gold:#ffbd59;
+    --orange:#ff9b5e;
+    --purple:#9b7bf5;
+    --lav:#e8ddff;
+    --panel:#ffffff;
+    --line:#514b68;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Mali","Leelawadee UI","Tahoma",sans-serif;
+    background:
+      radial-gradient(circle at 10% 8%,rgba(255,135,183,.16) 0 90px,transparent 92px),
+      radial-gradient(circle at 90% 15%,rgba(125,211,252,.18) 0 110px,transparent 112px),
+      linear-gradient(180deg,#fff6fb 0%,#f2fbff 46%,#fffaf0 100%);
+    color:var(--ink);
+    min-height:100vh;
+  }
+  .wrap{max-width:1100px;margin:auto;padding:20px}
+  .hero{
+    background:linear-gradient(135deg,#fff 0%,#fff7fb 48%,#f3fbff 100%);
+    border:3px solid var(--line);
+    border-radius:30px;
+    padding:22px 24px;
+    box-shadow:0 9px 0 #e5ddff,0 18px 35px rgba(95,82,150,.10);
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero:before,.hero:after{position:absolute;font-size:28px;opacity:.75}
+  .hero:before{content:'✦  ✧';left:18px;top:14px;color:var(--pink)}
+  .hero:after{content:'✧  ✦';right:20px;bottom:10px;color:var(--blue)}
+  .hero h1{
+    margin:0;
+    font-family:"Fredoka","Mali",sans-serif;
+    font-size:clamp(38px,6vw,68px);
+    color:#4b4aa7;
+    letter-spacing:.5px;
+    text-shadow:0 3px 0 #fff,0 6px 0 #ffd0e4;
+  }
+  .hero h2{
+    margin:4px 0 0;
+    font-size:clamp(20px,3vw,32px);
+    color:#ef5d8e;
+    font-weight:700;
+  }
+  .hero p{margin:10px auto 0;max-width:830px;font-size:16px;line-height:1.85;font-weight:500}
+  .hud{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin:18px 0 14px;
+  }
+  .hud .item{
+    background:#fff;
+    border:2.5px solid var(--line);
+    border-radius:22px;
+    padding:12px;
+    text-align:center;
+    font-weight:700;
+    box-shadow:0 6px 0 #eee9fb;
+  }
+  .hud .item:nth-child(1){background:#fff2f7}
+  .hud .item:nth-child(2){background:#fff8e9}
+  .hud .item:nth-child(3){background:#fffce8}
+  .hud .item:nth-child(4){background:#eef8ff}
+  .item span{font-family:"Fredoka","Mali",sans-serif;font-size:26px;display:block;margin-top:3px;color:#494266}
+  .progress{
+    background:#ece9f5;height:17px;border-radius:999px;overflow:hidden;
+    border:2px solid var(--line);margin:14px 0 20px;box-shadow:inset 0 2px 4px rgba(0,0,0,.05)
+  }
+  .bar{height:100%;width:0;background:linear-gradient(90deg,#68d6a0,#58b9f8,#a587f5,#ff8fb5);transition:.4s}
+  .game{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .card{
+    background:rgba(255,255,255,.97);
+    border:2.5px solid var(--line);
+    border-radius:28px;
+    padding:20px;
+    box-shadow:0 8px 0 #eee9f7,0 15px 30px rgba(81,75,104,.08);
+    position:relative;
+  }
+  .card.locked{opacity:.50;filter:grayscale(.45)}
+  .badge{
+    display:inline-block;
+    padding:9px 15px;
+    border-radius:999px;
+    color:#fff;
+    font-weight:700;
+    font-size:17px;
+    margin-bottom:11px;
+    border:2px solid rgba(255,255,255,.9);
+    box-shadow:0 4px 0 rgba(70,60,105,.13);
+  }
+  .b1{background:linear-gradient(135deg,#4f8df7,#66c8ff)}
+  .b2{background:linear-gradient(135deg,#58c98d,#8addab)}
+  .b3{background:linear-gradient(135deg,#ffb64d,#ffd36e);color:#6e4b12}
+  .b4{background:linear-gradient(135deg,#8b6ee8,#b79bff)}
+  .b5{background:linear-gradient(135deg,#ed6da4,#ff92bd)}
+  .b6{background:linear-gradient(135deg,#ff8a55,#ffb36f)}
+  .eq{
+    font-size:clamp(24px,3vw,34px);
+    text-align:center;
+    padding:13px;
+    background:linear-gradient(135deg,#fbfbff,#f7fbff);
+    border:2px dashed #bdb6d5;
+    border-radius:18px;
+    margin:11px 0;
+    font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;
+    color:#2f2a42;
+  }
+  p{line-height:1.8}
+  .choices{display:grid;gap:11px;margin-top:12px}
+  button.choice,button.mainbtn{
+    width:100%;
+    border:2.5px solid var(--line);
+    background:linear-gradient(180deg,#fff,#fcfbff);
+    border-radius:17px;
+    padding:12px 15px;
+    font-family:"Mali","Tahoma",sans-serif;
+    font-weight:700;
+    font-size:16px;
+    color:var(--ink);
+    cursor:pointer;
+    transition:.18s ease;
+    box-shadow:0 4px 0 #dcd6eb;
+  }
+  button.choice:hover,button.mainbtn:hover{
+    transform:translateY(-2px) scale(1.01);
+    background:#fff7fb;
+    border-color:#7369a0;
+  }
+  button.choice:active,button.mainbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #dcd6eb}
+  button.mainbtn{
+    background:linear-gradient(135deg,#6957c8,#8b7ce9);
+    color:#fff;
+    border-color:#514697;
+  }
+  .feedback{min-height:30px;margin-top:11px;font-weight:700}
+  .good{color:#2d9e68}.bad{color:#e84d6c}
+  .inputrow{display:flex;gap:9px;flex-wrap:wrap}
+  input{
+    flex:1;min-width:170px;padding:13px;
+    border:2.5px solid #7f779a;
+    border-radius:15px;
+    font-family:"Mali","Tahoma",sans-serif;
+    font-size:17px;
+    background:#fff;
+    outline:none;
+  }
+  input:focus{border-color:#8d77e6;box-shadow:0 0 0 4px rgba(141,119,230,.12)}
+  canvas{display:block;width:100%;max-width:460px;height:auto;margin:11px auto;background:#fff;border:2px solid #8f88a9;border-radius:17px}
+  .gate{
+    grid-column:1/-1;
+    text-align:center;
+    background:linear-gradient(180deg,#fff7cf 0%,#fff 62%);
+    border-color:#7a5f3d;
+    box-shadow:0 8px 0 #f0dfb5,0 15px 30px rgba(126,94,48,.10);
+  }
+  .gate h3{
+    font-family:"Fredoka","Mali",sans-serif;
+    font-size:36px;
+    margin:4px 0;
+    color:#a45b29;
+    text-shadow:0 2px 0 #fff;
+  }
+  .codeboxes{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:13px 0}
+  .codeboxes input{flex:0 0 66px;min-width:66px;text-align:center;font-family:"Fredoka",sans-serif;font-size:26px;background:#fffdf4}
+  .result{
+    display:none;
+    grid-column:1/-1;
+    background:linear-gradient(135deg,#effff5,#f2fbff);
+    border:3px solid #469a6b;
+    border-radius:28px;
+    padding:26px;
+    text-align:center;
+    box-shadow:0 8px 0 #d4f1df;
+  }
+  .result h2{font-family:"Fredoka","Mali",sans-serif;font-size:38px;color:#2c8b5d;margin:0 0 10px}
+  .tiny{font-size:13px;color:#766f88}
+  .legend{margin:13px 0;padding:11px 13px;background:#fff;border:2px dashed #b9a978;border-radius:16px}
+  @media(max-width:760px){
+    .wrap{padding:12px}
+    .game{grid-template-columns:1fr}
+    .hud{grid-template-columns:repeat(2,1fr)}
+    .hero{padding:18px 15px}
+    .card{padding:17px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <h1>PARABOLA QUEST</h1>
+    <h2>ภารกิจช่วยน้องไม่นิ่งกลับบ้าน</h2>
+    <p>ผ่าน 6 ด่าน เก็บกุญแจให้ครบ 2 ดอก รักษาหัวใจ และเก็บรหัสจากคำตอบที่ถูกต้องเพื่อเปิด Final Gate</p>
+  </section>
+
+  <section class="hud">
+    <div class="item">❤️ หัวใจ<span id="hearts">3</span></div>
+    <div class="item">🔑 กุญแจ<span id="keys">0 / 2</span></div>
+    <div class="item">⭐ คะแนน<span id="score">0</span></div>
+    <div class="item">🏁 ด่าน<span id="stage">0 / 6</span></div>
+  </section>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+
+  <div class="game">
+    <section class="card" id="s1">
+      <div class="badge b1">ด่าน 1 • สังเกตทิศทาง</div>
+      <div class="eq">y = x² − 4x + 3</div>
+      <p>กราฟของสมการนี้เปิดขึ้นหรือเปิดลง?</p>
+      <div class="choices">
+        <button class="choice" onclick="answer(1,'up')">เปิดขึ้น</button>
+        <button class="choice" onclick="answer(1,'down')">เปิดลง</button>
+      </div>
+      <div class="feedback" id="f1"></div>
+    </section>
+
+    <section class="card locked" id="s2">
+      <div class="badge b2">ด่าน 2 • หาจุดยอด</div>
+      <div class="eq">y = (x − 2)² − 4</div>
+      <p>จุดยอดของกราฟคือข้อใด?</p>
+      <div class="choices">
+        <button class="choice" onclick="answer(2,'2,-4')">(2, −4)</button>
+        <button class="choice" onclick="answer(2,'-2,-4')">(−2, −4)</button>
+        <button class="choice" onclick="answer(2,'2,4')">(2, 4)</button>
+      </div>
+      <div class="feedback" id="f2"></div>
+    </section>
+
+    <section class="card locked" id="s3">
+      <div class="badge b3">ด่าน 3 • กราฟนำทาง</div>
+      <div class="eq">y = −x² + 4</div>
+      <p>กราฟตัดแกน x ที่จุดใด?</p>
+      <canvas id="graph" width="460" height="300"></canvas>
+      <div class="choices">
+        <button class="choice" onclick="answer(3,'-2,2')">x = −2 และ x = 2</button>
+        <button class="choice" onclick="answer(3,'-4,4')">x = −4 และ x = 4</button>
+        <button class="choice" onclick="answer(3,'0,4')">x = 0 และ x = 4</button>
+      </div>
+      <div class="feedback" id="f3"></div>
+    </section>
+
+    <section class="card locked" id="s4">
+      <div class="badge b4">ด่าน 4 • สร้างสมการ</div>
+      <p>พาราโบลามีจุดยอด (3,5) เปิดลง และผ่านจุด (2,4)</p>
+      <p>จงเขียนสมการในรูป <b>y = a(x−h)²+k</b></p>
+      <div class="inputrow">
+        <input id="eqInput" placeholder="เช่น y=-(x-3)^2+5"/>
+        <button class="mainbtn" style="max-width:150px" onclick="checkEq()">ตรวจคำตอบ</button>
+      </div>
+      <div class="feedback" id="f4"></div>
+    </section>
+
+    <section class="card locked" id="s5">
+      <div class="badge b5">ด่าน 5 • เชื่อมจุดสร้างสะพาน</div>
+      <p>พาราโบลาใดผ่านทั้ง 3 จุด <b>(−2,0), (0,4), (2,0)</b> ?</p>
+      <div class="choices">
+        <button class="choice" onclick="answer(5,'A')">A. y = x² + 4</button>
+        <button class="choice" onclick="answer(5,'B')">B. y = −x² + 4</button>
+        <button class="choice" onclick="answer(5,'C')">C. y = −2x² + 4</button>
+        <button class="choice" onclick="answer(5,'D')">D. y = −½x² + 4</button>
+      </div>
+      <div class="feedback" id="f5"></div>
+    </section>
+
+    <section class="card locked" id="s6">
+      <div class="badge b6">ด่าน 6 • เลือกเส้นทางสุดท้าย</div>
+      <div class="eq">y = x² − 6x + 5</div>
+      <p>กราฟตัดแกน x ที่จุดใด?</p>
+      <div class="choices">
+        <button class="choice" onclick="answer(6,'1,5')">(1,0) และ (5,0)</button>
+        <button class="choice" onclick="answer(6,'1,6')">(1,0) และ (6,0)</button>
+        <button class="choice" onclick="answer(6,'2,5')">(2,0) และ (5,0)</button>
+      </div>
+      <div class="feedback" id="f6"></div>
+    </section>
+
+    <section class="card gate locked" id="gate">
+      <h3>🔐 FINAL GATE</h3>
+      <p>ใส่รหัส 4 หลักที่ได้จากด่าน 1, 2, 5 และ 6 ตามลำดับ</p>
+      <div class="legend">
+        รหัสของแต่ละด่าน = <b>หมายเลขตัวเลือกที่ตอบถูก</b><br>
+        ตัวอย่าง: ถ้าคำตอบถูกเป็นตัวเลือกที่ 2 ให้ใช้เลข 2
+      </div>
+      <div class="codeboxes">
+        <input maxlength="1" id="c1">
+        <input maxlength="1" id="c2">
+        <input maxlength="1" id="c3">
+        <input maxlength="1" id="c4">
+      </div>
+      <button class="mainbtn" onclick="openGate()">เปิดประตู</button>
+      <div class="feedback" id="fg"></div>
+    </section>
+
+    <section class="result" id="result">
+      <h2>🎉 MISSION COMPLETE!</h2>
+      <p>น้องไม่นิ่งกลับบ้านสำเร็จแล้ว</p>
+      <p id="summary"></p>
+      <button class="mainbtn" onclick="location.reload()">เล่นอีกครั้ง</button>
+    </section>
+  </div>
+</div>
+
+<script>
+let hearts = 3, keys = 0, score = 0, passed = 0;
+let solved = {1:false,2:false,3:false,4:false,5:false,6:false};
+let codes = {1:'1',2:'1',5:'2',6:'1'};
+
+const correct = {
+  1:'up',
+  2:'2,-4',
+  3:'-2,2',
+  5:'B',
+  6:'1,5'
+};
+
+function updateHUD(){
+  document.getElementById('hearts').textContent = hearts;
+  document.getElementById('keys').textContent = keys + ' / 2';
+  document.getElementById('score').textContent = score;
+  document.getElementById('stage').textContent = passed + ' / 6';
+  document.getElementById('bar').style.width = (passed/6*100)+'%';
+}
+
+function unlock(n){
+  const el = document.getElementById('s'+n);
+  if(el) el.classList.remove('locked');
+}
+function loseHeart(id){
+  hearts--;
+  score = Math.max(0, score-5);
+  const f = document.getElementById('f'+id);
+  f.className='feedback bad';
+  f.textContent='ยังไม่ถูก ลองคิดใหม่อีกครั้ง ❤️ -1';
+  updateHUD();
+  if(hearts<=0){
+    alert('หัวใจหมดแล้ว แต่ครูใจดี! เติมหัวใจกลับเป็น 1 เพื่อให้ลองต่อได้');
+    hearts=1; updateHUD();
+  }
+}
+function passStage(id,msg,key=false){
+  if(solved[id]) return;
+  solved[id]=true;
+  passed++; score+=10;
+  if(key){keys++; score+=5}
+  const f = document.getElementById('f'+id);
+  f.className='feedback good';
+  f.textContent = msg + (key?' 🔑 ได้กุญแจ 1 ดอก':'');
+  if(id<6) unlock(id+1);
+  if(passed===6) document.getElementById('gate').classList.remove('locked');
+  updateHUD();
+}
+function answer(id,val){
+  if(document.getElementById('s'+id).classList.contains('locked') || solved[id]) return;
+  if(val===correct[id]){
+    if(id===1) passStage(1,'ถูกต้อง! เพราะ a = 1 > 0 กราฟจึงเปิดขึ้น');
+    if(id===2) passStage(2,'ถูกต้อง! จาก y=(x-h)²+k จุดยอดคือ (h,k)',true);
+    if(id===3) passStage(3,'ถูกต้อง! แก้ −x²+4=0 ได้ x=±2');
+    if(id===5) passStage(5,'ถูกต้อง! y=−x²+4 ผ่านทั้งสามจุด');
+    if(id===6) passStage(6,'ถูกต้อง! x²−6x+5=(x−1)(x−5)',true);
+  } else loseHeart(id);
+}
+
+function norm(s){
+  return s.toLowerCase()
+    .replace(/\s+/g,'')
+    .replace(/−/g,'-')
+    .replace(/²/g,'^2')
+    .replace(/\*/g,'');
+}
+function checkEq(){
+  if(document.getElementById('s4').classList.contains('locked') || solved[4]) return;
+  const v = norm(document.getElementById('eqInput').value);
+  const accepted = [
+    'y=-(x-3)^2+5',
+    'y=-1(x-3)^2+5',
+    'y=-(x−3)^2+5'
+  ].map(norm);
+  if(accepted.includes(v)){
+    passStage(4,'ถูกต้อง! แทน (2,4) จะได้ 4=a(2−3)²+5 จึงได้ a=−1');
+  } else {
+    loseHeart(4);
+  }
+}
+
+function openGate(){
+  if(document.getElementById('gate').classList.contains('locked')) return;
+  const entered = [1,2,3,4].map(i=>document.getElementById('c'+i).value.trim()).join('');
+  const target = codes[1]+codes[2]+codes[5]+codes[6]; // 1121
+  const fg=document.getElementById('fg');
+  if(entered===target && keys>=2){
+    fg.className='feedback good'; fg.textContent='ประตูเปิดแล้ว!';
+    score+=20; updateHUD();
+    document.getElementById('result').style.display='block';
+    document.getElementById('summary').textContent =
+      'คะแนนรวม '+score+' คะแนน | หัวใจที่เหลือ '+hearts+' | กุญแจ '+keys+' ดอก';
+    window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+  }else{
+    fg.className='feedback bad';
+    fg.textContent = keys<2 ? 'ยังมีกุญแจไม่ครบ 2 ดอก' : 'รหัสยังไม่ถูก ลองดู “หมายเลขตัวเลือกที่ตอบถูก” อีกครั้ง';
+  }
+}
+
+function drawGraph(){
+  const c=document.getElementById('graph'), ctx=c.getContext('2d');
+  const W=c.width,H=c.height, ox=W/2, oy=H/2, scale=34;
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='#d1d5db';ctx.lineWidth=1;
+  for(let x=ox%scale;x<W;x+=scale){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+  for(let y=oy%scale;y<H;y+=scale){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+  ctx.strokeStyle='#111827';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(0,oy);ctx.lineTo(W,oy);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(ox,0);ctx.lineTo(ox,H);ctx.stroke();
+  ctx.fillStyle='#111827';ctx.font='14px Tahoma';
+  ctx.fillText('x',W-16,oy-8);ctx.fillText('y',ox+8,16);
+  ctx.strokeStyle='#2563eb';ctx.lineWidth=3;ctx.beginPath();
+  let first=true;
+  for(let px=0;px<W;px++){
+    const x=(px-ox)/scale;
+    const y=-x*x+4;
+    const py=oy-y*scale;
+    if(first){ctx.moveTo(px,py);first=false}else ctx.lineTo(px,py)
+  }
+  ctx.stroke();
+  ctx.fillStyle='#dc2626';
+  [-2,2].forEach(x=>{
+    const px=ox+x*scale,py=oy;
+    ctx.beginPath();ctx.arc(px,py,5,0,Math.PI*2);ctx.fill();
+  });
+}
+drawGraph(); updateHUD();
+</script>
+</body>
+</html>
